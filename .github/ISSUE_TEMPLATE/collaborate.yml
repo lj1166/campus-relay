@@ -1,0 +1,41 @@
+name: 合作意向
+description: 参与开发、设计、校园运营、商家合作或投资交流
+title: "【合作意向】"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你关注校园接力。这里是公开讨论区，发起人可通过本条 Issue 回复你。请勿填写手机号、微信号、证件、报价或投资条款。
+  - type: dropdown
+    id: direction
+    attributes:
+      label: 想参与的方向
+      multiple: true
+      options:
+        - 技术开发与算法
+        - 产品与设计
+        - 校园运营
+        - 城市运营
+        - 商家及供应链
+        - 投资与资源合作
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: intro
+    attributes:
+      label: 想一起做什么？
+      description: 简单介绍你的经验、资源或想从哪件事开始。校园伙伴可以写希望参与的城市或校区。
+      placeholder: 比如，我在成都读书，愿意联系两个专业的同学，整理下一学期书单。
+    validations:
+      required: true
+  - type: input
+    id: schedule
+    attributes:
+      label: 什么时候方便参与？（选填）
+      placeholder: 比如，每周末或开学前两周
+  - type: input
+    id: link
+    attributes:
+      label: 公开作品或机构主页（选填）
+      placeholder: https://
