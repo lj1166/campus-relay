@@ -42,7 +42,7 @@ p, h1, h2, h3 { margin: 0; }
 p { color: var(--muted); }
 .kicker { font-size: 14px; color: var(--green); font-weight: 700; letter-spacing: .075em; margin-bottom: 19px; }
 .kicker::before { display: inline-block; content: ""; background: #ec6b40; border-radius: 50%; width: 9px; height: 9px; margin-right: 10px; vertical-align: 1px; }
-h1 { font-size: clamp(44px, 5.15vw, 73px); line-height: 1.2; font-weight: 900; letter-spacing: -.046em; }
+h1 { font-size: clamp(42px, 4.98vw, 70px); line-height: 1.2; font-weight: 900; letter-spacing: -.046em; }
 h1 span { background: linear-gradient(178deg, transparent 77%, var(--sun) 78% 91%, transparent 92%); }
 .lead { max-width: 470px; font-size: 18px; margin: 27px 0 32px; }
 .buttons { flex-wrap: wrap; gap: 20px 32px; font-weight: 700; }
@@ -56,17 +56,39 @@ h3 { font-size: 21px; line-height: 1.5; margin-bottom: 10px; }
 .idea { background: #e5eddb; border-block: 1px solid #d5dfc9; }
 .idea .frame, .city, #join .frame { padding-block: 88px; }
 .spread, .city { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; }
-.columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5%; margin-top: 52px; }
-article { padding-top: 23px; border-top: 2px solid #2d654f; }
-article:nth-child(2) { border-color: #dc683a; }
-article:nth-child(3) { border-color: #bd8819; }
-article p, .next li, .roles p { font-size: 16px; }
+.roadmap {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+  margin: 46px 0 30px;
+  padding: 0;
+  list-style: none;
+  counter-reset: stage;
+}
+.roadmap li { counter-increment: stage; position: relative; }
+.roadmap li::before {
+  content: counter(stage, decimal-leading-zero);
+  display: block;
+  font: italic bold 21px Georgia, serif;
+  margin-bottom: 16px;
+  color: var(--green);
+}
+.roadmap li::after {
+  content: "";
+  position: absolute;
+  inset: 12px 0 auto 42px;
+  height: 1px;
+  background: #9ab59e;
+}
+.roadmap p, .next li, .roles p { font-size: 16px; }
+.roadmap h3 { font-size: 20px; }
 .city h2 { margin-bottom: 24px; }
 .note, .privacy { font-size: 14px; margin-top: 20px; }
-.schools, ol { margin: 24px 0 0; list-style: none; padding: 0; }
+.schools, .next ul { margin: 24px 0 0; list-style: none; padding: 0; }
 .schools li { justify-content: space-between; padding: 12px 0; font-size: 19px; font-weight: 700; border-block-start: 1px solid var(--line); }
 .schools small { font-weight: 400; color: var(--muted); }
 .next { background: #f5e8c9; border-radius: 18px; padding: 38px; align-self: start; }
+.next h2 { font-size: clamp(25px, 2.28vw, 32px); }
 .next li { padding: 10px 0; border-top: 1px solid #d9c69c; color: #385045; }
 .next strong { margin-right: 12px; color: var(--ink); }
 #join { background: var(--ink); color: var(--paper); }
@@ -75,11 +97,19 @@ article p, .next li, .roles p { font-size: 16px; }
 #join .button:hover { background: #ffe394; }
 #join .link:hover { color: var(--sun); }
 #join p:not(.kicker) { color: #d5e4d8; }
-.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 6%; margin: 36px 0; }
-.roles div { border-top: 1px solid #507466; padding-top: 17px; }
-.roles h3 { margin-bottom: 3px; }
+.recruitment { display: grid; grid-template-columns: 43% 1fr; gap: 9%; align-items: center; }
+.recruitment h2 { font-size: clamp(32px, 4.2vw, 60px); line-height: 1.22; }
+.pitch { margin: 24px 0 30px; }
+.privacy a { text-decoration: underline; }
+.roles div { border-top: 1px solid #507466; padding: 16px 0; }
+.roles div:last-child { border-bottom: 1px solid #507466; }
+.roles h3 { margin-bottom: 3px; font-size: 19px; }
 footer { gap: 26px; font-size: 14px; padding-block: 26px; }
 footer span { margin-right: auto; font-weight: 700; }
+@media (max-width: 1050px) {
+  .roadmap { grid-template-columns: repeat(3, 1fr); }
+  .recruitment { gap: 6%; }
+}
 @media (max-width: 880px) {
   .frame { width: 90%; }
   .hero { padding-block: 48px; }
@@ -97,16 +127,22 @@ footer span { margin-right: auto; font-weight: 700; }
   .logo small { display: inline; font-size: 11px; }
   .logo { font-size: 20px; gap: 7px; }
   .repo { font-size: 13px; padding: 9px 13px; }
-  .hero, .columns, .spread, .city, .roles { grid-template-columns: 1fr; gap: 24px; }
+  .hero, .spread, .city, .recruitment { grid-template-columns: 1fr; gap: 24px; }
   .hero { padding-block: 42px 30px; }
   .kicker { margin-bottom: 14px; font-size: 13px; }
-  h1 { font-size: clamp(35px, 10.9vw, 62px); }
+  h1 { font-size: clamp(33px, 10.6vw, 62px); }
   .art { width: min(95%, 435px); margin: auto; }
   .idea .frame, .city, #join .frame { padding-block: 52px; }
-  .columns { margin-top: 32px; }
+  .roadmap { grid-template-columns: 1fr; gap: 0; margin: 18px 0; }
+  .roadmap li { padding: 16px 0 16px 44px; border-top: 1px solid #b7cbb3; }
+  .roadmap li::before { position: absolute; left: 0; top: 18px; }
+  .roadmap li::after { display: none; }
+  .roadmap h3 { margin-bottom: 4px; }
+  .recruitment h2 { font-size: clamp(30px, 10vw, 47px); }
+  .pitch { margin-block: 17px 22px; }
   .city h2 { margin-bottom: 16px; }
   .link { font-size: 14px; }
-  .roles { margin: 28px auto; }
+  .roles { margin-top: 8px; }
   footer { flex-wrap: wrap; column-gap: 18px; row-gap: 8px; font-size: 12px; }
   footer span { width: 100%; }
 }
