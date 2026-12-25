@@ -6,7 +6,7 @@
 
 同一个学生，开学想买齐课本，平时要找附近的打印店，毕业前又想转让自己的自行车。我们希望这些事都能在熟悉的校区里找到合适的人，谈清价格、约好时间、完成交接。
 
-[浏览项目官网](https://lj1166.github.io/campus-relay/) · [阅读商业计划](PLAN.md) · **[联系发起人，聊聊怎么合作](https://github.com/lj1166/campus-relay/issues/new?template=collaborate.yml)**
+[浏览项目官网](https://lj1166.github.io/campus-relay/) · [阅读商业计划](PLAN.md) · **[联系发起人，聊聊怎么合作](https://github.com/lj1166/campus-relay/issues/new?template=collaborate.yml)**  ·  QQ：**2832274602**
 
 ## 商业版图
 
